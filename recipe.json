@@ -1,0 +1,54 @@
+{
+  "about": "DYNAMIX 24-key percussion synth",
+  "name": "dynamixb2",
+  "version": 320,
+  "interface": 1,
+  "build": "binghi",
+  "sources": [
+    "binghi/field.cpp",
+    "binghi/card.s",
+    "binghi/runtime.cpp"
+  ],
+  "works_with": [],
+  "serves": [],
+  "exports": [],
+  "pictures": [],
+  "card": {
+    "level": 10,
+    "frame": "binghi_frame",
+    "pick": null,
+    "pictures": false,
+    "input": "binghi_input",
+    "folders": [],
+    "asks": [
+      {
+        "kind": "drum engine",
+        "name": "dynamix",
+        "shown": "binghi_shown",
+        "render": "binghi_render",
+        "reset": null,
+        "cycles": 33000,
+        "voice_bytes": 2120,
+        "voice_align": 4,
+        "stereo": true
+      },
+      {
+        "kind": "keeps",
+        "name": "dynamixb2",
+        "changed": "binghi_changed",
+        "keys": [
+          {
+            "name": "dynamix_panel_kit",
+            "files": [
+              "drum"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "marks": [],
+  "named": true,
+  "sum": true,
+  "path": null
+}
