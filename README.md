@@ -1,12 +1,12 @@
-# DYNAMIX 320 for OP-1 Field
+# DYNAMIX 321 for OP-1 Field
 
-[Download dynamix.pack](../../raw/refs/heads/main/dynamix.pack) · Open-Field 0.51, OP-1 Field 1.7.3 profile · experimental drum engine
+[Download DYNAMIX-321.pack](https://github.com/Vestax222/OP-1FIELD-DYNAMIX-DRUMSYNTH/raw/refs/heads/main/DYNAMIX-321.pack) · Open-Field 0.51, OP-1 Field 1.7.3 profile · experimental drum engine
 
-SHA-256 `29aac20efc307f46d237171397fb7ee4df9c4c824653cbe7711ddc65de195b18`
+SHA-256 `037cfca9e778567e0d4e39c59483b25bf8a68341ec817402e3710bfe4a10d9a5`
 
 ## Updating
 
-Back up your current pack and drum sounds off-device first. Keep base.pack and other unrelated packs. Replace the old DYNAMIX file in packs/ with dynamix.pack using the Open-Field pack manager or MTP, then reboot. If the old filename differs, remove the old DYNAMIX file after backing it up. For the same internal name (here dynamixb2), the higher version wins even if it later fails validation. The loader does not erase the old file. A different internal name may cause a collision. For recovery hold HELP while powering on and remove the new pack via MTP (OpenMTP on Mac), then restore the backup. Saved sounds may play differently.
+Back up your current pack and drum sounds off-device first. Keep base.pack and other unrelated packs. Replace the old DYNAMIX file in packs/ with DYNAMIX-321.pack using the Open-Field pack manager or MTP, then reboot. If the old filename differs, remove the old DYNAMIX file after backing it up. For the same internal name (here dynamixb2), the higher version wins even if it later fails validation. The loader does not erase the old file. A different internal name may cause a collision. For recovery hold HELP while powering on and remove the new pack via MTP (OpenMTP on Mac), then restore the backup. Saved sounds may play differently.
 
 ## Playing
 
@@ -27,14 +27,15 @@ Retrigger starts at a quarter note. Eighth triplets take two thirds of the strai
 
 ## Sound and verification
 
-320 removes hidden key-specific corrections. Pitch no longer drives the independent noise and click paths. The click transient starts 32 samples later to clear the onset fade. Click gain, key attack, velocity curves and output gain were revised. Median rendered RMS increased 3.33 dB against 319. Leave mixer headroom. Simultaneous loud hits can exceed unity before mixing.
+[Control audit](AUDIT.md) · [Per-pad Nord comparison](pads.csv)
 
-Host tests repeated three times cover control changes, matching settings across keys, isolated layers, timing, reset, locks and storage. Each pass exercised 37,050 encoder changes and 3,744 strikes plus storage tests. Thirty velocity sweeps across 600 pads included 30 → 31 (median +0.36 dB, maximum +0.63 dB). This does not certify every possible combination. Blackfin onset probes covered 600 pads at velocities 1, 64 and 127. The declared 33,000 cycles per voice is a budget. Physical performance and compatibility with other pack collections remain unverified.
+The pack shrank from 1,612,996 to 979,868 bytes. The old 35 × 5 × 2 × 2048 table of 16-bit samples alone used 1,433,600 bytes. The new tables use 512, 1024 or 2048 phase positions according to waveform complexity, preserving all five spectra anchors and both time states. All three cymbal tables keep 2048 positions. The reduction is lossy. The compact-only median spectral error was 28.825% versus 28.821% in 320. Shared strike calculations now adjust tone and noise balance, pitch sweep and decay response by model and visible parameters.
 
-Across 70 calibration passes the paired comparison set covered 558 pads × five velocities (2,790 Nord hits, first 300 ms). Median spectral-band / envelope errors fell from 32.70% / 28.03% for the initial shared model to 28.82% / 25.31%. Version 319 with per-pad corrections scored 26.00% / 10.41%. Only 932 of 2,790 hits improved spectrally over 319. These are signal metrics, not perceptual similarity percentages. The remaining 42 pads lack matched references in this evaluation. No recording or firmware is included.
+Across 2,790 paired Nord strikes (558 pads, five velocities, first 300 ms rendered on the host) median spectral-band error fell to 27.84%, mean to 32.95% from 33.76%, and the 90th percentile to 68.85% from 70.48%. Median envelope error moved from 25.31% to 25.25%. These are signal metrics, not perceptual percentages. Each CSV row averages the five velocities. Negative change means lower spectral error. 323 pads improved, 16 tied and 219 regressed at recorded precision. 42 pads have no matched data here. Largest regression by pad was B43 pad 4 (+7.35 points). This is an experimental tradeoff.
+
+The Blackfin probes covered 1,800 onsets and 231 rapid retrigger boundaries with zero endpoints. The latter does not rule out audible clicks elsewhere. The 33,000 cycles per voice figure is a declared budget. Physical performance, loud chords and interaction with other pack collections still need validation.
 
 ## Building on Linux
 
 Use an Open-Field SDK checkout with its Blackfin toolchain installed and the 1.7.3 profile. Run `bash test.sh /path/to/open-field` for the g++ host checks and `bash build.sh /path/to/open-field` to rebuild and validate the pack. The build stages compiler options in temporary storage. The compressed include contains model data. The host checks skip target ABI assertions. The native build retains them. The comparison dataset and emulator setup are external to this repository.
 
-Three emulator boots of the distributed pack loaded all 66 packs and produced DYNAMIX drum audio. Recorded stereo peaks were 0.233, 0.523 and 0.532. These sequences do not establish worst-case headroom or confirm physical device timing.

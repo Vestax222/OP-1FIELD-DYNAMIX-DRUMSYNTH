@@ -5,11 +5,11 @@
 #define static_assert(...)
 #include "field.cpp"
 static int pcm[256];
-static B2 fire(int n,int velocity,int blocks=2){
+static B2 fire(int n,int velocity,int blocks=2,int *capture=nullptr){
  B2 v{};Op1fDrumVoiceBlock x{};
  x.bytes=sizeof(x);x.frames=128;x.rate=88200;x.out=pcm;x.state=&v;
  x.key=n;x.velocity=unsigned(velocity)<<24;x.events=OP1F_VOICE_BEGINS;
- while(blocks--){runVoice(&x);x.events=0;}return v;
+ while(blocks--){runVoice(&x);if(capture){memcpy(capture,pcm,sizeof pcm);capture+=256;}x.events=0;}return v;
 }
 static void turn(int page,int knob,int shift,int amount){
  bank[0]=page;Op1fInput i{};i.mode=1;i.mine=1;i.what=OP1F_TURN;
@@ -18,8 +18,47 @@ static void turn(int page,int knob,int shift,int amount){
 static void press(int key,int shift=0){
  Op1fInput i{};i.mode=1;i.mine=1;i.what=shift?OP1F_DOWN_SHIFT:OP1F_DOWN;i.key=key;i.shift=shift;assert(binghi_input(&i));
 }
+static int shown321(int k, FieldControl c){
+ if(c.id==ToneCurve||c.id==NoiseCurve)return decayModePosition(0,k,c.id);
+ if(c.id==NotePitch)return pitchPosition(0,k);
+ return panelValue(0,k,c);
+}
+static void visible321(){
+ unsigned checked=0;
+ for(unsigned g=0;g<26;g++){
+  load320(0,g);
+  for(unsigned k=0;k<24;k++){
+   unsigned b=(k+1)%24;
+   lastPad[0]=b;
+   for(int page=0;page<4;page++)for(int sh=0;sh<2;sh++)for(int knob=0;knob<4;knob++){
+    auto c=pages[page][sh][knob];
+    if(c.id<0||!controlAvailable(0,k,c.id))continue;
+    int target=shown321(k,c);
+    if(c.id==ClickType && target<0)target=0;
+    for(int count=0;count<64;count++){
+     int diff=target-shown321(b,c);
+     if(!diff)break;
+     turn(page,knob,sh,diff);
+    }
+    assert(shown321(b,c)==target);
+   }
+   for(int vel:{1,30,31,64,100,127}){
+    static int old[208*256],copy[208*256];auto x=fire(k,vel,208,old);auto y=fire(b,vel,208,copy);
+    if(memcmp(old,copy,sizeof old)){
+     printf("visible mismatch %u %u %d\n",g,k,vel);
+     for(int j=0;j<ControlCount;j++)if(x.p[j]!=y.p[j])printf("%d %d %d\n",j,x.p[j],y.p[j]);
+     assert(false);
+    }
+    checked++;
+   }
+   resetKey320(0,b);
+  }
+ }
+ printf("%u visible panel matches passed\n",checked);
+}
 int main(){
  binghi_shown(8,1);
+ visible321();
  for(int n=0;n<26;n++){press(55);turn(0,1,0,n-int(groupNo[0]));press(55);assert(groupNo[0]==unsigned(n));}
  for(int key:{45,46,47,16,17,18,19,20}){press(key,1);assert(picking[0]);press(54);}
  for(int j=0;j<4;j++)for(int s=0;s<2;s++)for(int i=0;i<4;i++){

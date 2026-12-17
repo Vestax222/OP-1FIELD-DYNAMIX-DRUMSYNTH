@@ -404,11 +404,13 @@ void printValue(void* canvas, int x, int y, int value, unsigned colour, int half
 }
 
 static constexpr short fallMeasured[]={15568,16278,16975,17658,18324,18974,19605,20218,20812,21309,21792,22259,22711,23149,23571,23979,24371,24750,25114,25464,25800,26123,26433,26730,27014,27287,27548,27798,28037,28265,28483,28692,28891,29081,29262,29435,29599,29756,29906,30048,30184,30313,30436,30553,30665,30771,30872,30967,31059,31145,31228,31306,31380,31421,31461,31500,31538,31574,31610,31644,31677,31710,31741,31772,31802,31830,31858,31886,31912,31937,31962,31986,32010,32032,32054,32076,32096,32116,32136,32155,32173,32191,32208,32225,32241,32257,32272,32287,32302,32316,32329,32342,32355,32368,32380,32391,32403,32414,32424,32435,32445,32454,32464,32473,32482,32490,32499,32507,32515,32522,32530,32537,32544,32551,32557,32564,32570,32576,32582,32588,32593,32599,32604,32609,32614,32618,32623,32627};
-#include "b320.inc"
+#include "b321.inc"
 #ifdef TRAIN
+static int cal[44][6];
 static int model[36][8];
 static int env320[44][7];
 #else
+#include "cal.inc"
 #include "models.inc"
 #include "env.inc"
 #endif
@@ -453,21 +455,28 @@ struct B2 {
   click=p[ClickType]<2?0:limit((p[Transient]*cv*((ct<3?295:438)+model[ct][6]))>>8,0,30000);
   tl=rateAt(p[Decay],p[ToneCurve]==7?p[ToneSoft]:0,force,p[ReleaseTime]);
   nl=rateAt(p[NoiseDecay],p[NoiseCurve]==6?p[NoiseSoft]:0,force,p[ReleaseTime]);
+  // Shared wave and noise-filter response, evaluated only on a strike.
+  auto tc=cal[wave];auto nc=cal[36+limit(p[NoiseFilter],0,7)];
+  int tg=256+((tc[0]*(p[ToneFreq]-64)+tc[1]*(force-80)+tc[2]*(p[Spectra]-64))>>6);
+  int ng=256+((nc[0]*(p[Cutoff]-64)+nc[1]*(force-80)+nc[2]*(p[Resonance]-64))>>6);
+  tone=limit((tone*limit(tg,48,512))>>8,0,30000);noise=limit((noise*limit(ng,48,512))>>8,0,30000);
   attackGain=p[Attack]?0:32768;
   attackInc=p[Attack]?limit(quotient(32768,8+p[Attack]*p[Attack]/2),1,32768):0;
   // Taper shared color corrections at the ends so the whole knob remains useful.
-  shift=(nf[2]*p[Cutoff]*(127-p[Cutoff]))>>12;
+  shift=((nf[2]+((nc[3]*(p[Cutoff]-64)+nc[4]*(p[Resonance]-64)+nc[5]*(force-80))>>6))*p[Cutoff]*(127-p[Cutoff]))>>12;
   tilt=(limit(m[3],-30,30)*p[ToneFreq]*(127-p[ToneFreq]))>>12;
   spread=(m[7]*p[Spectra]*(127-p[Spectra]))>>12;
   int b=bendUnits(p[BendAmount]);
   // Fine downwards and steep positive sweeps are different regions of the panel.
   // Continuous depth over numeric bend settings 9..50, including 21->22.
   int depth=b<=0?b*106:b<=9?66*b:b<=15?594+108*(b-9):b<=20?1242+295*(b-15):2717+109*(b-20);
+  depth=(depth*(256+tc[3]))>>8;
   int time=limit(p[BendTime],0,127);
   retention=fallMeasured[time];
   if(time>110)retention+=(time-110)*7;
   tl=limit(tl*(256+m[4])>>8,1,16000);
   nl=limit(nl*(256+nf[5])>>8,1,16000);
+  tl=limit((tl*(256+((tc[4]*(p[Decay]-64)+tc[5]*(force-80))>>6)))>>8,1,16000);
   phase=0;inc=(notePitchStep(limit(p[NotePitch]==ExplicitPitchZero?0:p[NotePitch],0,255))>>14)*2731;
   if(oct>0)inc=limit(int(inc),0,0x3fffffff>>oct)<<oct;
   if(oct<0)inc>>=-oct;
@@ -607,7 +616,7 @@ static void runVoice(const Op1fDrumVoiceBlock* block) {
  int l=v.left,r=v.right;
  int bright=limit(p[ToneFreq]+v.tilt+(((127-p[ToneFreq]-v.tilt)*p[ToneDyn]*dyn)>>14),0,127);
  int sp=limit(p[Spectra]+v.spread,0,127);
- auto table=spectral+20480*(limit(p[NordWave],1,35)-1)+2*(sp>>5);
+ int wi=limit(p[NordWave],1,35)-1; unsigned phaseBits=bits321[wi]; auto table=spectral+offset321[wi]+2*(sp>>5);
  int sw=sp&31, early=v.env>>7,mem=v.memTone;
  unsigned q=v.phase;
  int alpha=limit(256+bright*bright,256,16384);
@@ -627,7 +636,7 @@ static void runVoice(const Op1fDrumVoiceBlock* block) {
   loss=start-limit(((level-loss)*bodyGain320(p[NordWave],(v.age>>6)+1))>>8,0,32000);
   level=start;
   for(int i=0;i<64;i++){
-   auto a=table+10*(q>>21);
+   auto a=table+10*(q>>phaseBits);
    int x=(a[0]*w0+a[1]*w1+a[2]*w2+a[3]*w3)>>13;
    filtered+=((x-filtered)*smooth)>>15;
    x=filtered;
