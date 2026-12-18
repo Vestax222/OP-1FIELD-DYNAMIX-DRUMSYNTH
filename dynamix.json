@@ -1,0 +1,15 @@
+{
+  "id":"dynamix",
+  "author":"Vestax222",
+  "status":"listed",
+  "categories":["drums"],
+  "description":"DYNAMIX drum synth with 24 keys, six voices, independent tone, noise and click layers, and per-key velocity locks.",
+  "repository":"https://github.com/Vestax222/OP-1FIELD-DYNAMIX-DRUMSYNTH",
+  "follow":"main",
+  "path":"DYNAMIX-324.pack",
+  "version":324,
+  "firmware":"1.7.3",
+  "needs":[],
+  "folders":[],
+  "picture":{"path":"dynamix.png"}
+}

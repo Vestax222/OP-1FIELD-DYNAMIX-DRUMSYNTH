@@ -1,31 +1,41 @@
-# DYNAMIX 323 for OP-1 Field
+# DYNAMIX 324 for OP-1 Field
 
-[Download DYNAMIX-323.pack](https://github.com/Vestax222/OP-1FIELD-DYNAMIX-DRUMSYNTH/raw/refs/heads/main/DYNAMIX-323.pack) · Open-Field 0.51, OP-1 Field 1.7.3 profile · experimental drum engine
+[Download 324 with the DYNAMIX browser library](https://github.com/Vestax222/OP-1FIELD-DYNAMIX-DRUMSYNTH/raw/refs/heads/main/DYNAMIX-324.zip)
 
-SHA-256 `85b119539d083dbfb555c9a4260b5199f55f2a45de22dcf40b8838f2ca1d312b`
+Pack SHA-256 `de840a3e35cf03c41dd34c037f2c245479bf39253b8420f3b07874c47576ee8a`
 
-## Updating
+DYNAMIX 324 • OP-1 Field • Open-Field 0.51 • 1.7.3 profile • beta
 
-Back up your current pack and drum sounds off-device first. Keep base.pack and other unrelated packs. Replace the old DYNAMIX file in packs/ with DYNAMIX-323.pack using the Open-Field pack manager or MTP, then reboot. If the old filename differs, remove the old DYNAMIX file after backing it up. For the same internal name (here dynamixb2), the higher version wins even if it later fails validation. The loader does not erase the old file. A different internal name may cause a collision. For recovery hold HELP while powering on and remove the new pack via MTP (OpenMTP on Mac), then restore the backup. Saved sounds may play differently.
+Back up your sounds, slots and previous pack off the device first.
+Remove the previous DYNAMIX pack using the Open-Field manager. The ID
+changed from dynamixb2 to dynamix. Do not leave both installed.
+Install DYNAMIX-324.pack through the manager. Leave base.pack in place.
 
-## Playing
+Drum > Shift+T1 > DYNAMIX selects the engine. With T1 active, Shift+press
+yellow advances through the 26 built-in groups. Shift+press blue goes back.
+Save first. Group changes clear edits and velocity locks on that slot.
 
-Choose Drum → Shift+T1 → DYNAMIX. Press T1 to return to the instrument. Shift+blue press selects the previous group and Shift+yellow press selects the next. **Changing groups clears the active slot's edits and locks. Save first.** The 26 groups contain 24 sounds each and cover all 600 bank A and B sounds. The last two groups in each bank overlap by 12 keys.
+For Drum > Shift+slot > DYNAMIX, copy BOTH dynamix subfolders from the
+included library to the matching paths on the device. This requires a
+filesystem view that exposes these exact paths. The ordinary packs folder
+cannot substitute for them.
 
-White and red presses change pages. Blue resets the selected key, or all keys with Edit All on. The unshifted yellow press, octave arrows and Shift+slots now pass through to the firmware. The current group is at top left. The Shift indicator is on the right. Chromatic kit mode and user-curated layouts are outside this version.
+user/drum_presets/dynamix/         26 JSON files
+user/audio/preset_drum/dynamix/    26 silent RAW files for the stock browser
 
-## Optional stock USER browser
+Copy only the two dynamix subfolders. Never replace user, audio or
+drum_presets. Never place JSON loose in drum_presets. If either target
+already exists, stop and back it up before merging. If the parent paths
+are hidden, skip this step and use the built-in group controls.
+Eject and restart. Choose Drum, Shift+slot, DYNAMIX, then A01-04, etc.
+The stock Shift+T1 engine selector has no child list for custom drums.
+The sound is synthesized live. The silent files are browser placeholders.
 
-The library is identical to 322. If already installed, keep it and skip this step.
+For recovery hold HELP during power-up, remove the new pack via MTP,
+remove only the preset files you added, and restore your backup.
 
-[Download DYNAMIX-323-USER-presets.zip](https://github.com/Vestax222/OP-1FIELD-DYNAMIX-DRUMSYNTH/raw/refs/heads/main/DYNAMIX-323-USER-presets.zip)
 
-The pack alone includes the groups. For Shift+slot browsing the stock firmware also needs user presets. This archive is for the raw filesystem layout tested in the emulator. It is not a pack-manager import or a normal audio sample import. Only use it if your developer disk view exposes these exact locations. Back up your presets first. Copy just the files, keeping both folder paths intact, without replacing folders or overwriting existing names.
-
-- 26 JSON files in `user/drum_presets/user/`
-- 26 silent RAW placeholders in `user/audio/preset_drum/user/`
-
-Never put the JSON files directly in `user/drum_presets/`. If you cannot see those paths, skip the archive. Use Shift+blue or Shift+yellow presses and save individual sounds with the firmware instead. Restart after transfer. In drum mode use Shift+slot → USER and scroll to DYNAMIX. The custom engine row under Shift+T1 has no child list in this SDK. To undo the library install remove only the files added from the archive.
+## Controls
 
 |Page|Blue|Yellow|White|Red|
 |---|---|---|---|---|
@@ -38,13 +48,30 @@ Second function uses Shift. Lock is off or 1–127. Release scales the duration 
 
 Retrigger starts at a quarter note. Eighth triplets take two thirds of the straight interval, so eight hits finish earlier. Swing alternates long and short at 2:1. The engine targets six active voices per drum slot. Short outgoing fades may overlap.
 
-## Verification
+## 324 beta
 
-[Catalog thumbnail](dynamix.png) • The existing audit and pad comparison in this repository describe version 321. The source on main is still version 321. This download is the 323 beta.
+This version adjusts low drumhead harmonics, cymbal excitation, output headroom and noise seeds. A02 pad 1 has Noise Decay 14. No preset name is painted on the engine panel. The catalog artwork requires a catalog listing. Importing the pack locally may show a generic icon.
 
-323 changes shared tone and noise response, the velocity curve and synthesized click transients. The bank settings are unchanged. In a calibration comparison covering 558 pads and five velocities per pad, median spectral error over the first 300 ms fell from 26.77% to 26.02%. Mean spectral error per pad improved on 295 pads, stayed unchanged on 10 and increased on 253. No matched score was available for the other 42. The 77 cymbal-wave patches remain a weak point. Their median spectral error fell from 52.33% to 51.87% while envelope error rose from 29.38% to 29.97%. These measurements describe the calibration recordings and do not estimate perceived similarity.
+Across 2,790 paired strikes from 558 pads the mean spectral error changed from 31.92% to 31.86%, while the median changed from 26.02% to 26.04%. C-wave median error decreased from 51.87% to 50.08%. These are calibration measurements on the first 300 ms. The synth still differs substantially from the Nord. Hardware timing, other pack combinations and the physical installation are unverified. Keep mixer headroom for overlapping voices.
 
-323 uses a separate interpolated sine for clean sub tones and interpolation at low pitch on reduced-resolution tables. A longer downward sweep on low drumheads restores some of the impact of a kick. Peak compression and less drive reserve headroom for strong hits. For a clean sub start with SINE, zero Dist, zero noise, zero click, neutral EQ and no bend. Distortion and ring modulation are intentional when enabled.
+The older source and audit on this branch refer to 321.
 
-This is an experimental build. Keep mixer headroom, especially for overlapping bass sounds. Physical OP-1 Field timing and interaction with every installed pack are unverified.
+## Playing with velocity
 
+Turn Edit All Keys off to change one key. Key Vel Lock must be off to hear incoming velocity. On Noise, Shift+yellow selects the decay mode. After the named modes, 1–50 increases how much softer strikes shorten the decay. Noise Decay sets the duration at maximum velocity. Shift+white controls the velocity-dependent filter sweep. With a low-pass filter, positive values open the attack on stronger hits. Negative values can produce a swell. The filter must be enabled.
+
+Tone Bend and its shifted Time control affect the start of the pitch envelope. FALL starts above the target and RISE below it. A harder hit increases that initial deviation. OFF removes the bend. There is no independent sustained velocity-to-pitch control.
+
+The pitch scale uses MIDI note numbers. 36 through 47 are C2 C#2 D2 D#2 E2 F2 F#2 G2 G#2 A2 A#2 B2. Add 12 for each octave. A half step on the displayed number, such as 36.5, is 50 cents. Middle C is 60. Modal and metallic sounds may have a different strongest audible frequency.
+
+## 324 checks
+
+In the firmware emulator the stock Shift+slot list displays DYNAMIX after copying the two folders. The engine is selected under Drum with Shift+T1.
+
+![Drum slot 3 browser](browser324.png)
+
+![Engine panel](panel324.png)
+
+The 600 keys at all 127 velocities produced 76,200 non-silent single hits without reaching the digital rails in the first 300 ms. Maximum absolute correlation between the eight tested white-noise voice positions was 0.0161 or less. Named decay modes currently change the decay rate. They do not model each hardware envelope shape independently.
+
+![Slots 1 through 8 and Shift+T1 in the emulator](slots324.png)
