@@ -1,12 +1,12 @@
-# DYNAMIX 322 for OP-1 Field
+# DYNAMIX 323 for OP-1 Field
 
-[Download DYNAMIX-322.pack](https://github.com/Vestax222/OP-1FIELD-DYNAMIX-DRUMSYNTH/raw/refs/heads/main/DYNAMIX-322.pack) · Open-Field 0.51, OP-1 Field 1.7.3 profile · experimental drum engine
+[Download DYNAMIX-323.pack](https://github.com/Vestax222/OP-1FIELD-DYNAMIX-DRUMSYNTH/raw/refs/heads/main/DYNAMIX-323.pack) · Open-Field 0.51, OP-1 Field 1.7.3 profile · experimental drum engine
 
-SHA-256 `8b77fefcde087bf93ac86049d5a5046d467f6c8c7f6a9a6adeb62c71266cd2b3`
+SHA-256 `85b119539d083dbfb555c9a4260b5199f55f2a45de22dcf40b8838f2ca1d312b`
 
 ## Updating
 
-Back up your current pack and drum sounds off-device first. Keep base.pack and other unrelated packs. Replace the old DYNAMIX file in packs/ with DYNAMIX-322.pack using the Open-Field pack manager or MTP, then reboot. If the old filename differs, remove the old DYNAMIX file after backing it up. For the same internal name (here dynamixb2), the higher version wins even if it later fails validation. The loader does not erase the old file. A different internal name may cause a collision. For recovery hold HELP while powering on and remove the new pack via MTP (OpenMTP on Mac), then restore the backup. Saved sounds may play differently.
+Back up your current pack and drum sounds off-device first. Keep base.pack and other unrelated packs. Replace the old DYNAMIX file in packs/ with DYNAMIX-323.pack using the Open-Field pack manager or MTP, then reboot. If the old filename differs, remove the old DYNAMIX file after backing it up. For the same internal name (here dynamixb2), the higher version wins even if it later fails validation. The loader does not erase the old file. A different internal name may cause a collision. For recovery hold HELP while powering on and remove the new pack via MTP (OpenMTP on Mac), then restore the backup. Saved sounds may play differently.
 
 ## Playing
 
@@ -16,7 +16,9 @@ White and red presses change pages. Blue resets the selected key, or all keys wi
 
 ## Optional stock USER browser
 
-[Download DYNAMIX-322-USER-presets.zip](https://github.com/Vestax222/OP-1FIELD-DYNAMIX-DRUMSYNTH/raw/refs/heads/main/DYNAMIX-322-USER-presets.zip)
+The library is identical to 322. If already installed, keep it and skip this step.
+
+[Download DYNAMIX-323-USER-presets.zip](https://github.com/Vestax222/OP-1FIELD-DYNAMIX-DRUMSYNTH/raw/refs/heads/main/DYNAMIX-323-USER-presets.zip)
 
 The pack alone includes the groups. For Shift+slot browsing the stock firmware also needs user presets. This archive is for the raw filesystem layout tested in the emulator. It is not a pack-manager import or a normal audio sample import. Only use it if your developer disk view exposes these exact locations. Back up your presets first. Copy just the files, keeping both folder paths intact, without replacing folders or overwriting existing names.
 
@@ -38,9 +40,11 @@ Retrigger starts at a quarter note. Eighth triplets take two thirds of the strai
 
 ## Verification
 
-[Catalog thumbnail](dynamix.png) • The existing audit and pad comparison in this repository describe version 321. The source on main is still version 321. This download is the 322 beta.
+[Catalog thumbnail](dynamix.png) • The existing audit and pad comparison in this repository describe version 321. The source on main is still version 321. This download is the 323 beta.
 
-322 uses a separate interpolated sine for clean sub tones and interpolation at low pitch on reduced-resolution tables. A longer downward sweep on low drumheads restores some of the impact of a kick. Peak compression and less drive reserve headroom for strong hits. For a clean sub start with SINE, zero Dist, zero noise, zero click, neutral EQ and no bend. Distortion and ring modulation are intentional when enabled.
+323 changes shared tone and noise response, the velocity curve and synthesized click transients. The bank settings are unchanged. In a calibration comparison covering 558 pads and five velocities per pad, median spectral error over the first 300 ms fell from 26.77% to 26.02%. Mean spectral error per pad improved on 295 pads, stayed unchanged on 10 and increased on 253. No matched score was available for the other 42. The 77 cymbal-wave patches remain a weak point. Their median spectral error fell from 52.33% to 51.87% while envelope error rose from 29.38% to 29.97%. These measurements describe the calibration recordings and do not estimate perceived similarity.
+
+323 uses a separate interpolated sine for clean sub tones and interpolation at low pitch on reduced-resolution tables. A longer downward sweep on low drumheads restores some of the impact of a kick. Peak compression and less drive reserve headroom for strong hits. For a clean sub start with SINE, zero Dist, zero noise, zero click, neutral EQ and no bend. Distortion and ring modulation are intentional when enabled.
 
 This is an experimental build. Keep mixer headroom, especially for overlapping bass sounds. Physical OP-1 Field timing and interaction with every installed pack are unverified.
 
